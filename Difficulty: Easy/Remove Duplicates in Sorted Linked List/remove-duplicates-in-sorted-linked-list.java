@@ -13,7 +13,7 @@ class Solution {
     Node removeDuplicates(Node head) {
         // code here
         Node i = head;
-        Node j = head;
+        Node j = head; // traversing the linkedlist 
         while(j!=null){
             if(i.data == j.data){
                 j = j.next;
