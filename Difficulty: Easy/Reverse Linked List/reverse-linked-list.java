@@ -20,7 +20,7 @@ class Solution {
             curr.next = prev;          // Reverse the current node's pointer
             prev = curr;               // Move prev forward
             curr = nextNode;           // Move curr forward
-        }
+        } 
 
         return prev; // prev is now the new head of the reversed list
     }
