@@ -13,7 +13,7 @@ class Solution {
     public Node mergeKLists(Node[] arr) {
         if (arr == null || arr.length == 0) return null;
 
-        // Pehli list ko initial result maan lo
+        // Initial node with 0th index 
         Node result = arr[0];
 
         // Baaki saari lists ko ek-ek karke 'result' mein merge karo
@@ -40,7 +40,7 @@ class Solution {
             temp = temp.next;
         }
 
-        // Bache hue nodes ko direct attach kar do
+        // Attach reamining element 
         if (temp1 != null) {
             temp.next = temp1;
         } else {
