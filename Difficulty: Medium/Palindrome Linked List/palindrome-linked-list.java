@@ -10,20 +10,43 @@ class Node {
 }*/
 
 class Solution {
+    public static Node reverse(Node head) {
+        if (head == null || head.next == null) {
+            return head;
+        }
+        Node temp = head.next;
+        head.next = null;
+        Node newHead = reverse(temp);
+        temp.next = head;
+        return newHead;
+    }
+
     public boolean isPalindrome(Node head) {
-        // creating array lst to store the node values 
-        ArrayList<Integer>arr = new ArrayList<>();
-        Node temp= head;
-        while(temp !=null){
-            arr.add(temp.data);
-            temp = temp.next; // move temp to next node 
+        if (head == null || head.next == null) {
+            return true;
         }
-        int i=0,j=arr.size()-1;
-        while(i<=j){
-            if( ! arr.get(i).equals(arr.get(j)) ) return false;
-            i++;j--;
+
+        Node slow = head;
+        Node fast = head;
+        Node temp = head; 
+       while (fast.next != null && fast.next.next != null) {
+          slow = slow.next;
+          fast = fast.next.next;
         }
-        
+
+
+        Node revHead = reverse(slow.next);
+        Node temp1 = head;
+        Node temp2 = revHead;
+
+        while (temp2 != null) {
+            if (temp1.data != temp2.data) {
+                return false;
+            }
+            temp1 = temp1.next;
+            temp2 = temp2.next;
+        }
+
         return true;
     }
 }
