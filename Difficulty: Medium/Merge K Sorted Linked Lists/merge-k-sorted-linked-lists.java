@@ -10,18 +10,24 @@ class Node {
 */
 
 class Solution {
-    public Node mergeKLists(Node[] arr) {
-        if (arr == null || arr.length == 0) return null;
+    public Node mergeKLists(Node[] lists) {
+        if (lists == null || lists.length == 0) {
+           return null;
+       }
+       int last = lists.length - 1;
+       while (last > 0) {
+           int i = 0;
+           int j = last;
 
-        // Initial node with 0th index 
-        Node result = arr[0];
-
-        // Baaki saari lists ko ek-ek karke 'result' mein merge karo
-        for (int i = 1; i < arr.length; i++) {
-            result = mergeTwoLists(result, arr[i]);
-        }
-
-        return result;
+           // merge front and back recursiely 
+           while (i < j) {
+               lists[i] = mergeTwoLists(lists[i], lists[j]);
+               i++;
+               j--;
+           }
+           last = j;
+       }
+       return lists[0];
     }
 
     // Do sorted lists ko merge karne ka helper function
