@@ -1,5 +1,3 @@
-import java.util.*;
-
 class Solution {
     public int nodeLevel(ArrayList<ArrayList<Integer>> adj, int x) {
         int V = adj.size();
