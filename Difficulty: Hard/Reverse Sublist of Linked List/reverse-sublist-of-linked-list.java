@@ -12,7 +12,7 @@ class Node {
 
 class Solution {
     Node reverseBetween(int a, int b, Node head) {
-        // 1. This Approch will have O(n) Space and time Complexcity 
+        // 1. This Approch will have O(n) Space and time Complexcity (But it can be optmized with O(1) space complexcity )
        // crete an ArrayList 
        ArrayList<Node> list = new ArrayList<>();
        // store element 
