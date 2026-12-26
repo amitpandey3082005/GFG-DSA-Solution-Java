@@ -18,8 +18,8 @@ class Solution {
         Node current = head;
 
         for (int i = 1; i < arr.length; i++) {
-            current.next = new Node(arr[i]);
-            current = current.next;
+            current.next = new Node(arr[i]); // add new node from the array 
+            current = current.next; // move current to next code 
         }
 
         return head;
