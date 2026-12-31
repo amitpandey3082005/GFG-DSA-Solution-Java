@@ -2,7 +2,7 @@ class Solution {
     public void rotateMatrix(int[][] mat) {
         int n = mat.length;
 
-        // 1. Find the transpose of the matrix (Aapka logic sahi hai)
+        // 1. Find the transpose of the matrix 
         for(int i = 0; i < n; i++) { 
             for(int j = 0; j <= i; j++) {
                 int temp = mat[i][j];
