@@ -11,7 +11,6 @@ class Solution {
         }
         
         return false;
-
     }
     public static int countNumberswith4(int n) {
         // code here
