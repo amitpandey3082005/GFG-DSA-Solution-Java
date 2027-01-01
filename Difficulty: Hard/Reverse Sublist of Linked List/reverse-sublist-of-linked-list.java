@@ -11,33 +11,46 @@ class Node {
 */
 
 class Solution {
+    // function to reverse the list 
+    public static void reverse(Node head){
+        // Logic to reverse the list 
+        Node prev = null;
+        Node fr = null;
+        Node curr = head;
+
+        while(curr != null){
+            fr = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = fr;
+        }
+    }
     Node reverseBetween(int a, int b, Node head) {
-        // 1. This Approch will have O(n) Space and time Complexcity (But it can be optmized with O(1) space complexcity )
-       // crete an ArrayList 
-       ArrayList<Node> list = new ArrayList<>();
-       // store element 
-       Node temp = head;
-       while(temp != null){
-           list.add(temp);
+       // 1. Breaking the code into 3 list 
+       Node dummy = new Node(-1);
+       dummy.next = head;
+       
+       Node temp = dummy;
+       for(int i=0;i<a-1;i++){
            temp = temp.next;
        }
-       
-       int i = a-1,j=b-1;
-       while(i<j){
-           Node t1 = list.get(i);
-           Node t2 = list.get(j);
-           list.set(i,t2);
-           list.set(j,t1);
-           i++;j--;
+       Node tail1 = temp;
+       Node head2 = temp.next;
+       temp = dummy;
+       for(int i=0;i<b;i++){
+           temp = temp.next;
        }
+       Node tail2 = temp;
+       Node head3 = temp.next;
        
-       // Now connecting the Nodes to form the linked list 
-       for(i=0;i<list.size();i++){
-           list.get(i).next = (i==list.size()-1) ? null : list.get(i+1);
-       }
+       // Breaking the list 
+       tail1.next = null;
+       tail2.next = null;
+       reverse(head2); // reverse the specific sublist
+      // connect lists to get linkdlist with reverse sublist order 
+       tail1.next = tail2; 
+       head2.next = head3;
        
-       // now return oth index element of the list for linkedlist 
-       return list.get(0);
-       
+       return dummy.next;
     }
 }
